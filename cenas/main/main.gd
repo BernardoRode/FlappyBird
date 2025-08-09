@@ -1,14 +1,17 @@
 extends Node2D
 
-const scroll_speed : int = 4
+const scroll_speed : int = 400
 var screen_size : Vector2
 var ground_height : int
 var scroll : int
+@onready var ground: Area2D = $ground
+
 
 func _ready() -> void:
-	pass 
+	screen_size = get_window().size
 	
 func _process(delta: float) -> void:
 	scroll += scroll_speed * delta
 	if scroll >= screen_size.x:
-		scroll = 0		
+		scroll = 0
+	ground.position.x = -scroll               
